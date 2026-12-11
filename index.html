@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TITAN-App | Digital Authentication & Loyalty</title>
+  <style>
+    :root {
+      --bg-dark: #0F1216;
+      --card-bg: #1A1F26;
+      --card-alt: #222933;
+      --orange: #F57C00;
+      --gold: #FFB300;
+      --green: #2EC4B6;
+      --silver: #B0BEC5;
+      --white: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #080A0D;
+      color: var(--white);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      padding: 18px 16px 36px;
+      border-left: 1px solid #1E293B;
+      border-right: 1px solid #1E293B;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-shield {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--bg-dark);
+      font-size: 18px;
+      box-shadow: 0 4px 14px rgba(245, 124, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title span {
+      color: var(--orange);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mode-toggle {
+      display: flex;
+      background: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--orange);
+      color: var(--bg-dark);
+    }
+
+    /* Verified Card */
+    .verified-card {
+      background: linear-gradient(145deg, rgba(46, 196, 182, 0.14), var(--card-bg));
+      border: 1.5px solid var(--green);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .check-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .verified-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.3px;
+    }
+
+    .verified-sub {
+      font-size: 12px;
+      color: var(--silver);
+    }
+
+    .product-box {
+      background: rgba(15, 18, 22, 0.65);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid #293548;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .prod-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .prod-spec {
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .prod-batch {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .visc-pill {
+      background: var(--orange);
+      color: var(--bg-dark);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    /* Generic Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid #293548;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--orange);
+    }
+
+    .card-pill {
+      font-size: 11px;
+      background: var(--card-alt);
+      color: var(--silver);
+      padding: 3px 9px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+
+    /* Mileage Tracker */
+    .km-main {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .km-main span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .km-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      background: var(--card-alt);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .mini-label {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mini-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    /* Loyalty Card */
+    .loyalty-card {
+      background: linear-gradient(160deg, var(--card-bg), #231911);
+      border: 1.5px solid var(--orange);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .loyalty-count {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .count-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .count-goal {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .can-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .can-slot {
+      height: 36px;
+      border-radius: 8px;
+      background: var(--card-alt);
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+
+    .can-slot.filled {
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      color: var(--bg-dark);
+      border-color: var(--gold);
+      box-shadow: 0 2px 8px rgba(245, 124, 0, 0.35);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #0F1216;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 80%;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .reward-banner {
+      background: rgba(245, 124, 0, 0.14);
+      border: 1px dashed var(--orange);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--white);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .reward-banner.unlocked {
+      background: rgba(46, 196, 182, 0.18);
+      border: 1.5px solid var(--green);
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      color: var(--bg-dark);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 6px 18px rgba(245, 124, 0, 0.3);
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--white);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--orange);
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 390px;
+      width: 100%;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--silver);
+      margin-bottom: 14px;
+    }
+
+    .modal-list li {
+      background: var(--card-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-shield">T</div>
+        <div>
+          <div class="brand-title">TITAN<span>-APP</span></div>
+          <div class="brand-sub">Smart Lubrication Ecosystem</div>
+        </div>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btnDriver" onclick="setMode('driver')">Driver</button>
+        <button class="mode-btn" id="btnMechanic" onclick="setMode('mechanic')">Mechanic</button>
+      </div>
+    </div>
+
+    <!-- Authenticity Verification Card -->
+    <div class="verified-card">
+      <div class="badge-row">
+        <div class="check-circle">✓</div>
+        <div>
+          <div class="verified-title">100% AUTHENTIC PRODUCT VERIFIED</div>
+          <div class="verified-sub">Encrypted Cap QR • Zero-Counterfeit Guarantee</div>
+        </div>
+      </div>
+      <div class="product-box">
+        <div>
+          <div class="prod-name">TITANIUM-SHIELD™ Full Synthetic</div>
+          <div class="prod-spec">API SP • ACEA C3 • VW 504/507 • MB 229.51</div>
+          <div class="prod-batch" id="batchLabel">Batch: #TR-5W30-8841 • Made in Türkiye</div>
+        </div>
+        <div class="visc-pill">5W-30</div>
+      </div>
+    </div>
+
+    <!-- Dynamic Role Card (Driver vs Mechanic) -->
+    <div class="card" id="driverCard">
+      <div class="card-header">
+        <span class="card-tag">Smart Maintenance Tracker</span>
+        <span class="card-pill">Plate: 34 TLT 2026</span>
+      </div>
+      <div class="km-main">8,450 km <span>remaining</span></div>
+      <div class="km-grid">
+        <div class="mini-stat">
+          <div class="mini-label">Next Service Due</div>
+          <div class="mini-val">195 Days Left</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-label">Drain Interval</div>
+          <div class="mini-val">15,000 km Protected</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="mechanicCard" style="display:none;">
+      <div class="card-header">
+        <span class="card-tag">B2B Workshop Order Portal</span>
+        <span class="card-pill">Partner ID: #IST-419</span>
+      </div>
+      <div class="km-main">Usta Mehmet Oto <span>• Verified Hub</span></div>
+      <div class="km-grid">
+        <div class="mini-stat">
+          <div class="mini-label">Active Wholesale Order</div>
+          <div class="mini-val">24 Cans (Delivered)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-label">Shop Branding Status</div>
+          <div class="mini-val" style="color: var(--green);">✓ Storefront Active</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Loyalty Wallet -->
+    <div class="loyalty-card">
+      <div class="card-header">
+        <span class="card-tag">10 + 2 Free Loyalty Wallet</span>
+        <span class="card-pill" style="color: var(--gold);">Every 5th Change Free</span>
+      </div>
+      <div class="loyalty-count">
+        <div class="count-big" id="scanCounterText">8 / 10 Cans Scanned</div>
+        <div class="count-goal" id="rewardStatusTag">80% Complete</div>
+      </div>
+
+      <div class="can-grid" id="canGrid"></div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="reward-banner" id="rewardBanner">
+        Scan <strong>2 more cans</strong> to unlock <strong>2 FREE CANS</strong> (5th Oil Change Free!)
+      </div>
+
+      <button class="btn-primary" id="scanBtn" onclick="scanNextCan()">
+        + Simulate QR Cap Scan (Add 1 Can)
+      </button>
+    </div>
+
+    <!-- Extra Utility Buttons -->
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="openModal('oem')">View OEM Approvals</button>
+      <button class="btn-secondary" onclick="openModal('eco')">100% HDPE Recycling</button>
+    </div>
+
+    <div class="footer-note">
+      TITANLUB Digital Ecosystem • Live Investor Demo v1.0
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="modal-backdrop" id="infoModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title" id="modalTitle">OEM Approvals</div>
+      <ul class="modal-list" id="modalList"></ul>
+      <button class="btn-primary" style="margin-top:0; padding:10px;" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    let scannedCans = 8;
+
+    function renderLoyalty() {
+      const grid = document.getElementById("canGrid");
+      grid.innerHTML = "";
+      for (let i = 1; i <= 10; i++) {
+        const slot = document.createElement("div");
+        slot.className = "can-slot" + (i <= scannedCans ? " filled" : "");
+        slot.textContent = i <= scannedCans ? "✓" : i;
+        grid.appendChild(slot);
+      }
+
+      const pct = Math.min(100, scannedCans * 10);
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("scanCounterText").textContent = scannedCans + " / 10 Cans Scanned";
+      document.getElementById("rewardStatusTag").textContent = pct + "% Complete";
+
+      const banner = document.getElementById("rewardBanner");
+      const btn = document.getElementById("scanBtn");
+
+      if (scannedCans < 10) {
+        const left = 10 - scannedCans;
+        banner.className = "reward-banner";
+        banner.innerHTML = `Scan <strong>${left} more can${left > 1 ? 's' : ''}</strong> to unlock <strong>2 FREE CANS</strong> (5th Oil Change Free!)`;
+        btn.textContent = "+ Simulate QR Cap Scan (Add 1 Can)";
+      } else {
+        banner.className = "reward-banner unlocked";
+        banner.innerHTML = "🎉 REWARD UNLOCKED: 2 FREE CANS CLAIMED! (5th Oil Change Free!)";
+        btn.textContent = "↻ Reset Demo Counter (Back to 8/10)";
+      }
+    }
+
+    function scanNextCan() {
+      if (scannedCans < 10) {
+        scannedCans++;
+        const randomBatch = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("batchLabel").textContent = `Batch: #TR-5W30-${randomBatch} • Verified Just Now`;
+      } else {
+        scannedCans = 8;
+        document.getElementById("batchLabel").textContent = "Batch: #TR-5W30-8841 • Made in Türkiye";
+      }
+      renderLoyalty();
+    }
+
+    function setMode(mode) {
+      const isDriver = mode === "driver";
+      document.getElementById("btnDriver").classList.toggle("active", isDriver);
+      document.getElementById("btnMechanic").classList.toggle("active", !isDriver);
+      document.getElementById("driverCard").style.display = isDriver ? "block" : "none";
+      document.getElementById("mechanicCard").style.display = isDriver ? "none" : "block";
+    }
+
+    function openModal(type) {
+      const title = document.getElementById("modalTitle");
+      const list = document.getElementById("modalList");
+      if (type === "oem") {
+        title.textContent = "Verified OEM Manufacturer Approvals";
+        list.innerHTML = `
+          <li><strong>Titanium-Shield™ 5W-30:</strong> API SP, ACEA C3, MB-Approval 229.51 / 229.52</li>
+          <li><strong>Titanium Liq™ Series:</strong> VW 504.00/507.00, BMW Longlife-04, Renault RN0700/0710</li>
+          <li><strong>Heavy-Duty 15W-40:</strong> ACEA E7, API CI-4, Volvo VDS-3, MAN M3275</li>
+        `;
+      } else {
+        title.textContent = "Sustainability & Empty Can Recycling";
+        list.innerHTML = `
+          <li><strong>100% Recyclable HDPE:</strong> Manufactured with 30% post-industrial recycled resin.</li>
+          <li><strong>25% Less Waste Oil:</strong> Extended 15,000 km drain intervals cut hazardous waste.</li>
+          <li><strong>Workshop Pickup Loop:</strong> Partner garages schedule certified recycling pickups in-app.</li>
+        `;
+      }
+      document.getElementById("infoModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("infoModal").classList.remove("show");
+    }
+
+    renderLoyalty();
+  </script>
+</body>
+</html>
