@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TITAN-App | Digital Authentication & Loyalty</title>
+  <title>TITAN-App | Digital Authentication, Loyalty & Order</title>
   <style>
     :root {
       --bg-dark: #0F1216;
@@ -52,17 +52,18 @@
       align-items: center;
       padding-bottom: 10px;
       border-bottom: 1px solid #1E293B;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .logo-shield {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--orange), var(--gold));
       display: flex;
@@ -70,14 +71,15 @@
       justify-content: center;
       font-weight: 900;
       color: var(--bg-dark);
-      font-size: 18px;
+      font-size: 17px;
       box-shadow: 0 4px 14px rgba(245, 124, 0, 0.35);
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .brand-title span {
@@ -85,7 +87,7 @@
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
     }
 
@@ -101,9 +103,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 8px;
       border-radius: 16px;
       cursor: pointer;
       transition: all 0.2s;
@@ -119,9 +121,7 @@
       background: linear-gradient(145deg, rgba(46, 196, 182, 0.14), var(--card-bg));
       border: 1.5px solid var(--green);
       border-radius: 16px;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
+      padding: 15px;
     }
 
     .badge-row {
@@ -132,35 +132,34 @@
     }
 
     .check-circle {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: var(--green);
       color: var(--bg-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       flex-shrink: 0;
     }
 
     .verified-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--green);
-      letter-spacing: 0.3px;
     }
 
     .verified-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--silver);
     }
 
     .product-box {
       background: rgba(15, 18, 22, 0.65);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       border: 1px solid #293548;
       display: flex;
       justify-content: space-between;
@@ -168,20 +167,20 @@
     }
 
     .prod-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--white);
     }
 
     .prod-spec {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--gold);
       margin-top: 2px;
       font-weight: 600;
     }
 
     .prod-batch {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -190,8 +189,8 @@
       background: var(--orange);
       color: var(--bg-dark);
       font-weight: 900;
-      font-size: 14px;
-      padding: 8px 12px;
+      font-size: 13px;
+      padding: 7px 11px;
       border-radius: 10px;
     }
 
@@ -227,15 +226,14 @@
       border: 1px solid #334155;
     }
 
-    /* Mileage Tracker */
     .km-main {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 900;
       color: var(--white);
     }
 
     .km-main span {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--gold);
     }
@@ -259,10 +257,161 @@
     }
 
     .mini-val {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--white);
       margin-top: 2px;
+    }
+
+    /* Order Form Styling */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--silver);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .line-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .line-option {
+      background: var(--card-alt);
+      border: 1.5px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--white);
+    }
+
+    .line-option.selected {
+      border-color: var(--orange);
+      background: rgba(245, 124, 0, 0.14);
+    }
+
+    .line-option-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .line-option-sub {
+      font-size: 10.5px;
+      color: var(--silver);
+      margin-top: 2px;
+    }
+
+    .visc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .visc-chip {
+      background: var(--card-alt);
+      border: 1px solid #334155;
+      color: var(--silver);
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .visc-chip.selected {
+      background: var(--orange);
+      color: var(--bg-dark);
+      border-color: var(--orange);
+      font-weight: 900;
+    }
+
+    .qty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-alt);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--orange);
+      background: var(--bg-dark);
+      color: var(--orange);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      font-size: 17px;
+      font-weight: 900;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .summary-box {
+      background: rgba(15, 18, 22, 0.7);
+      border: 1px solid #293548;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--silver);
+    }
+
+    .sum-line.bonus {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .sum-line.total {
+      border-top: 1px solid #293548;
+      padding-top: 6px;
+      margin-top: 2px;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .order-confirm {
+      display: none;
+      margin-top: 10px;
+      background: rgba(46, 196, 182, 0.16);
+      border: 1.5px solid var(--green);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 700;
+      text-align: center;
     }
 
     /* Loyalty Card */
@@ -281,7 +430,7 @@
     }
 
     .count-big {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: var(--gold);
     }
@@ -300,7 +449,7 @@
     }
 
     .can-slot {
-      height: 36px;
+      height: 34px;
       border-radius: 8px;
       background: var(--card-alt);
       border: 1px solid #334155;
@@ -310,19 +459,17 @@
       font-size: 12px;
       font-weight: 800;
       color: var(--muted);
-      transition: all 0.25s ease;
     }
 
     .can-slot.filled {
       background: linear-gradient(135deg, var(--orange), var(--gold));
       color: var(--bg-dark);
       border-color: var(--gold);
-      box-shadow: 0 2px 8px rgba(245, 124, 0, 0.35);
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: #0F1216;
       border-radius: 999px;
       overflow: hidden;
@@ -341,8 +488,8 @@
       background: rgba(245, 124, 0, 0.14);
       border: 1px dashed var(--orange);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+      padding: 9px 11px;
+      font-size: 12px;
       color: var(--white);
       text-align: center;
       font-weight: 600;
@@ -355,24 +502,18 @@
       font-weight: 800;
     }
 
-    /* Action Buttons */
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, var(--orange), var(--gold));
       color: var(--bg-dark);
       border: none;
       border-radius: 12px;
-      padding: 14px;
-      font-size: 14.5px;
+      padding: 13px;
+      font-size: 14px;
       font-weight: 900;
       cursor: pointer;
       margin-top: 12px;
       box-shadow: 0 6px 18px rgba(245, 124, 0, 0.3);
-      transition: transform 0.12s;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
     }
 
     .btn-row {
@@ -387,12 +528,11 @@
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 11px 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Modal / Drawer */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -462,11 +602,12 @@
       <div class="mode-toggle">
         <button class="mode-btn active" id="btnDriver" onclick="setMode('driver')">Driver</button>
         <button class="mode-btn" id="btnMechanic" onclick="setMode('mechanic')">Mechanic</button>
+        <button class="mode-btn" id="btnOrder" onclick="setMode('order')">Order</button>
       </div>
     </div>
 
     <!-- Authenticity Verification Card -->
-    <div class="verified-card">
+    <div class="verified-card" id="verifiedSection">
       <div class="badge-row">
         <div class="check-circle">✓</div>
         <div>
@@ -484,7 +625,7 @@
       </div>
     </div>
 
-    <!-- Dynamic Role Card (Driver vs Mechanic) -->
+    <!-- 1. DRIVER VIEW -->
     <div class="card" id="driverCard">
       <div class="card-header">
         <span class="card-tag">Smart Maintenance Tracker</span>
@@ -503,22 +644,92 @@
       </div>
     </div>
 
+    <!-- 2. MECHANIC VIEW -->
     <div class="card" id="mechanicCard" style="display:none;">
       <div class="card-header">
-        <span class="card-tag">B2B Workshop Order Portal</span>
+        <span class="card-tag">B2B Workshop Portal</span>
         <span class="card-pill">Partner ID: #IST-419</span>
       </div>
       <div class="km-main">Usta Mehmet Oto <span>• Verified Hub</span></div>
       <div class="km-grid">
         <div class="mini-stat">
           <div class="mini-label">Active Wholesale Order</div>
-          <div class="mini-val">24 Cans (Delivered)</div>
+          <div class="mini-val" id="mechOrderStat">24 Cans (Delivered)</div>
         </div>
         <div class="mini-stat">
           <div class="mini-label">Shop Branding Status</div>
           <div class="mini-val" style="color: var(--green);">✓ Storefront Active</div>
         </div>
       </div>
+    </div>
+
+    <!-- 3. ORDER VIEW (B2B & B2C E-COMMERCE) -->
+    <div class="card" id="orderCard" style="display:none;">
+      <div class="card-header">
+        <span class="card-tag">Direct Factory & E-Store Order</span>
+        <span class="card-pill" style="color: var(--green);">10+2 Promo Active</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">1. Select Product Line</label>
+        <div class="line-selector">
+          <button class="line-option selected" id="optShield" onclick="selectLine('Titanium-Shield™', 1250)">
+            <div class="line-option-title">Titanium-Shield™</div>
+            <div class="line-option-sub">Active Liquid Titanium • ₺1,250</div>
+          </button>
+          <button class="line-option" id="optLiq" onclick="selectLine('Titanium Liq™', 1190)">
+            <div class="line-option-title">Titanium Liq™</div>
+            <div class="line-option-sub">OEM Specialized • ₺1,190</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. Select Viscosity (4L Can)</label>
+        <div class="visc-grid" id="viscGrid">
+          <button class="visc-chip" onclick="selectVisc(this, '0W-20')">0W-20</button>
+          <button class="visc-chip" onclick="selectVisc(this, '0W-30')">0W-30</button>
+          <button class="visc-chip selected" onclick="selectVisc(this, '5W-30')">5W-30</button>
+          <button class="visc-chip" onclick="selectVisc(this, '10W-40')">10W-40</button>
+          <button class="visc-chip" onclick="selectVisc(this, '15W-40')">15W-40</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label">3. Quantity (Buy 10 Cans → Get +2 Free)</label>
+        <div class="qty-row">
+          <div>
+            <div style="font-size:13px; font-weight:800;" id="selectedProdSummary">Titanium-Shield™ 5W-30</div>
+            <div style="font-size:11px; color:var(--muted);" id="unitPriceLabel">₺1,250 / 4L Can</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <div class="qty-num" id="qtyVal">10</div>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="sum-line">
+          <span>Paid Cans (<span id="paidCansTxt">10</span> × 4L)</span>
+          <span id="subtotalTxt">₺12,500</span>
+        </div>
+        <div class="sum-line bonus" id="bonusLine">
+          <span>🎁 10+2 Loyalty Bonus Cans</span>
+          <span id="freeCansTxt">+2 FREE CANS (₺2,500 Value)</span>
+        </div>
+        <div class="sum-line total">
+          <span>Total Delivered: <span id="totalDeliveredTxt" style="color:var(--gold);">12 Cans</span></span>
+          <span id="finalTotalTxt">₺12,500</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="placeOrder()">
+        Place Direct Order (Same-Day Dispatch)
+      </button>
+
+      <div class="order-confirm" id="orderConfirmBox"></div>
     </div>
 
     <!-- Interactive Loyalty Wallet -->
@@ -554,7 +765,7 @@
     </div>
 
     <div class="footer-note">
-      TITANLUB Digital Ecosystem • Live Investor Demo v1.0
+      TITANLUB Digital Ecosystem • Live Investor Demo v1.1
     </div>
   </div>
 
@@ -569,6 +780,10 @@
 
   <script>
     let scannedCans = 8;
+    let selectedLine = "Titanium-Shield™";
+    let unitPrice = 1250;
+    let selectedVisc = "5W-30";
+    let orderQty = 10;
 
     function renderLoyalty() {
       const grid = document.getElementById("canGrid");
@@ -613,11 +828,73 @@
     }
 
     function setMode(mode) {
-      const isDriver = mode === "driver";
-      document.getElementById("btnDriver").classList.toggle("active", isDriver);
-      document.getElementById("btnMechanic").classList.toggle("active", !isDriver);
-      document.getElementById("driverCard").style.display = isDriver ? "block" : "none";
-      document.getElementById("mechanicCard").style.display = isDriver ? "none" : "block";
+      document.getElementById("btnDriver").classList.toggle("active", mode === "driver");
+      document.getElementById("btnMechanic").classList.toggle("active", mode === "mechanic");
+      document.getElementById("btnOrder").classList.toggle("active", mode === "order");
+
+      document.getElementById("driverCard").style.display = mode === "driver" ? "block" : "none";
+      document.getElementById("mechanicCard").style.display = mode === "mechanic" ? "block" : "none";
+      document.getElementById("orderCard").style.display = mode === "order" ? "block" : "none";
+      document.getElementById("verifiedSection").style.display = mode === "order" ? "none" : "block";
+    }
+
+    function selectLine(name, price) {
+      selectedLine = name;
+      unitPrice = price;
+      document.getElementById("optShield").classList.toggle("selected", name === "Titanium-Shield™");
+      document.getElementById("optLiq").classList.toggle("selected", name === "Titanium Liq™");
+      updateOrderSummary();
+    }
+
+    function selectVisc(el, visc) {
+      selectedVisc = visc;
+      document.querySelectorAll(".visc-chip").forEach(c => c.classList.remove("selected"));
+      el.classList.add("selected");
+      updateOrderSummary();
+    }
+
+    function changeQty(delta) {
+      orderQty = Math.max(1, Math.min(50, orderQty + delta));
+      document.getElementById("qtyVal").textContent = orderQty;
+      updateOrderSummary();
+    }
+
+    function updateOrderSummary() {
+      document.getElementById("selectedProdSummary").textContent = `${selectedLine} ${selectedVisc}`;
+      document.getElementById("unitPriceLabel").textContent = `₺${unitPrice.toLocaleString()} / 4L Can`;
+
+      const freeCans = Math.floor(orderQty / 10) * 2;
+      const subtotal = orderQty * unitPrice;
+      const bonusVal = freeCans * unitPrice;
+      const totalCans = orderQty + freeCans;
+
+      document.getElementById("paidCansTxt").textContent = orderQty;
+      document.getElementById("subtotalTxt").textContent = `₺${subtotal.toLocaleString()}`;
+      document.getElementById("finalTotalTxt").textContent = `₺${subtotal.toLocaleString()}`;
+      document.getElementById("totalDeliveredTxt").textContent = `${totalCans} Cans`;
+
+      const bonusLine = document.getElementById("bonusLine");
+      if (freeCans > 0) {
+        bonusLine.style.color = "var(--green)";
+        document.getElementById("freeCansTxt").textContent = `+${freeCans} FREE CANS (₺${bonusVal.toLocaleString()} Saved)`;
+      } else {
+        bonusLine.style.color = "var(--muted)";
+        document.getElementById("freeCansTxt").textContent = `Add ${10 - orderQty} more for +2 FREE`;
+      }
+      document.getElementById("orderConfirmBox").style.display = "none";
+    }
+
+    function placeOrder() {
+      const orderNo = Math.floor(1000 + Math.random() * 9000);
+      const freeCans = Math.floor(orderQty / 10) * 2;
+      const totalCans = orderQty + freeCans;
+      const box = document.getElementById("orderConfirmBox");
+      box.style.display = "block";
+      box.innerHTML = `✓ ORDER #TLT-${orderNo} CONFIRMED!<br>${totalCans} Cans (${selectedLine} ${selectedVisc}) queued for direct dispatch.`;
+
+      document.getElementById("mechOrderStat").textContent = `${totalCans} Cans (Dispatched #TLT-${orderNo})`;
+      scannedCans = Math.min(10, scannedCans + orderQty);
+      renderLoyalty();
     }
 
     function openModal(type) {
@@ -646,6 +923,7 @@
     }
 
     renderLoyalty();
+    updateOrderSummary();
   </script>
 </body>
 </html>
