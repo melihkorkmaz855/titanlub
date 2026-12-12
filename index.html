@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TITAN-App | Digital Authentication, Loyalty & Order</title>
+  <title>TITAN-App v2.0 | Titanium-Silver Smart Lubrication Ecosystem</title>
   <style>
     :root {
-      --bg-dark: #0F1216;
-      --card-bg: #1A1F26;
-      --card-alt: #222933;
-      --orange: #F57C00;
-      --gold: #FFB300;
+      --bg-dark: #0B0E12;
+      --card-bg: #14181F;
+      --card-alt: #1C222B;
+      --silver-light: #E2E8F0;
+      --silver-mid: #B8C4D0;
+      --titanium: #8E9BAE;
+      --titanium-border: #333E4D;
+      --accent-orange: #E86F00;
+      --accent-amber: #F59E0B;
       --green: #2EC4B6;
-      --silver: #B0BEC5;
-      --white: #F8FAFC;
-      --muted: #94A3B8;
+      --muted: #7C8B9E;
     }
 
     * {
@@ -25,8 +27,8 @@
     }
 
     body {
-      background-color: #080A0D;
-      color: var(--white);
+      background-color: #06080B;
+      color: var(--silver-light);
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -38,63 +40,66 @@
       background-color: var(--bg-dark);
       min-height: 100vh;
       padding: 18px 16px 36px;
-      border-left: 1px solid #1E293B;
-      border-right: 1px solid #1E293B;
+      border-left: 1px solid var(--titanium-border);
+      border-right: 1px solid var(--titanium-border);
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Top Navbar */
+    /* Top Navbar - Brushed Titanium Feel */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #1E293B;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--titanium-border);
       gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
     .logo-shield {
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--orange), var(--gold));
+      background: linear-gradient(135deg, #F1F5F9, #94A3B8);
+      border: 1px solid #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      color: var(--bg-dark);
+      color: #0B0E12;
       font-size: 17px;
-      box-shadow: 0 4px 14px rgba(245, 124, 0, 0.35);
+      box-shadow: 0 4px 14px rgba(184, 196, 208, 0.22);
       flex-shrink: 0;
     }
 
     .brand-title {
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      color: var(--silver-light);
     }
 
     .brand-title span {
-      color: var(--orange);
+      color: var(--silver-mid);
+      font-weight: 600;
     }
 
     .brand-sub {
       font-size: 10px;
-      color: var(--muted);
+      color: var(--titanium);
     }
 
     .mode-toggle {
       display: flex;
       background: var(--card-bg);
-      border: 1px solid #334155;
+      border: 1px solid var(--titanium-border);
       border-radius: 20px;
       padding: 3px;
     }
@@ -102,24 +107,25 @@
     .mode-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--titanium);
       font-size: 10.5px;
       font-weight: 700;
-      padding: 5px 8px;
+      padding: 5px 9px;
       border-radius: 16px;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .mode-btn.active {
-      background: var(--orange);
-      color: var(--bg-dark);
+      background: linear-gradient(135deg, #E2E8F0, #94A3B8);
+      color: #0B0E12;
+      font-weight: 800;
     }
 
     /* Verified Card */
     .verified-card {
-      background: linear-gradient(145deg, rgba(46, 196, 182, 0.14), var(--card-bg));
-      border: 1.5px solid var(--green);
+      background: linear-gradient(145deg, rgba(46, 196, 182, 0.10), var(--card-bg));
+      border: 1px solid rgba(46, 196, 182, 0.65);
       border-radius: 16px;
       padding: 15px;
     }
@@ -132,35 +138,36 @@
     }
 
     .check-circle {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--green);
-      color: var(--bg-dark);
+      color: #0B0E12;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
       flex-shrink: 0;
     }
 
     .verified-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--green);
+      letter-spacing: 0.3px;
     }
 
     .verified-sub {
-      font-size: 11.5px;
-      color: var(--silver);
+      font-size: 11px;
+      color: var(--silver-mid);
     }
 
     .product-box {
-      background: rgba(15, 18, 22, 0.65);
+      background: rgba(11, 14, 18, 0.75);
       border-radius: 12px;
       padding: 11px;
-      border: 1px solid #293548;
+      border: 1px solid var(--titanium-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -169,12 +176,12 @@
     .prod-name {
       font-size: 14px;
       font-weight: 800;
-      color: var(--white);
+      color: var(--silver-light);
     }
 
     .prod-spec {
-      font-size: 11.5px;
-      color: var(--gold);
+      font-size: 11px;
+      color: var(--silver-mid);
       margin-top: 2px;
       font-weight: 600;
     }
@@ -186,18 +193,19 @@
     }
 
     .visc-pill {
-      background: var(--orange);
-      color: var(--bg-dark);
+      background: linear-gradient(135deg, #E2E8F0, #94A3B8);
+      color: #0B0E12;
       font-weight: 900;
       font-size: 13px;
       padding: 7px 11px;
       border-radius: 10px;
+      border: 1px solid #FFFFFF;
     }
 
-    /* Generic Card */
+    /* Generic Titanium Card */
     .card {
       background: var(--card-bg);
-      border: 1px solid #293548;
+      border: 1px solid var(--titanium-border);
       border-radius: 16px;
       padding: 16px;
     }
@@ -213,29 +221,29 @@
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--orange);
+      letter-spacing: 0.8px;
+      color: var(--silver-mid);
     }
 
     .card-pill {
-      font-size: 11px;
+      font-size: 10.5px;
       background: var(--card-alt);
-      color: var(--silver);
+      color: var(--silver-light);
       padding: 3px 9px;
       border-radius: 12px;
-      border: 1px solid #334155;
+      border: 1px solid var(--titanium-border);
     }
 
     .km-main {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
-      color: var(--white);
+      color: var(--silver-light);
     }
 
     .km-main span {
       font-size: 13px;
       font-weight: 600;
-      color: var(--gold);
+      color: var(--titanium);
     }
 
     .km-grid {
@@ -247,20 +255,153 @@
 
     .mini-stat {
       background: var(--card-alt);
+      border: 1px solid #283240;
       padding: 10px;
       border-radius: 10px;
     }
 
     .mini-label {
       font-size: 10.5px;
-      color: var(--muted);
+      color: var(--titanium);
     }
 
     .mini-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--silver-light);
+      margin-top: 2px;
+    }
+
+    /* Oil Finder Selector */
+    .vehicle-select {
+      width: 100%;
+      background: var(--card-alt);
+      color: var(--silver-light);
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--white);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .finder-result {
+      background: linear-gradient(135deg, rgba(226, 232, 240, 0.08), var(--card-alt));
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .finder-oil {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--silver-light);
+    }
+
+    .finder-meta {
+      font-size: 11px;
+      color: var(--silver-mid);
       margin-top: 2px;
+    }
+
+    .btn-mini-silver {
+      background: linear-gradient(135deg, #E2E8F0, #94A3B8);
+      color: #0B0E12;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Service Passport Timeline */
+    .passport-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .passport-item {
+      background: var(--card-alt);
+      border-left: 3px solid var(--silver-mid);
+      border-radius: 8px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pass-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--silver-light);
+    }
+
+    .pass-sub {
+      font-size: 10.5px;
+      color: var(--titanium);
+      margin-top: 2px;
+    }
+
+    .pass-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green);
+      background: rgba(46, 196, 182, 0.12);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    /* Nearest TITAN Hubs */
+    .hub-item {
+      background: var(--card-alt);
+      border: 1px solid #283240;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .hub-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .hub-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--silver-light);
+    }
+
+    .hub-dist {
+      font-size: 10.5px;
+      color: var(--titanium);
+      margin-top: 2px;
+    }
+
+    .btn-book {
+      background: transparent;
+      border: 1px solid var(--silver-mid);
+      color: var(--silver-light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-book.booked {
+      background: rgba(46, 196, 182, 0.18);
+      border-color: var(--green);
+      color: var(--green);
     }
 
     /* Order Form Styling */
@@ -270,9 +411,9 @@
 
     .form-label {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--silver);
+      color: var(--titanium);
       margin-bottom: 6px;
       text-transform: uppercase;
     }
@@ -285,28 +426,28 @@
 
     .line-option {
       background: var(--card-alt);
-      border: 1.5px solid #334155;
+      border: 1.5px solid var(--titanium-border);
       border-radius: 10px;
       padding: 10px;
       cursor: pointer;
       text-align: left;
-      color: var(--white);
+      color: var(--silver-light);
     }
 
     .line-option.selected {
-      border-color: var(--orange);
-      background: rgba(245, 124, 0, 0.14);
+      border-color: var(--silver-light);
+      background: rgba(226, 232, 240, 0.10);
     }
 
     .line-option-title {
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--silver-light);
     }
 
     .line-option-sub {
       font-size: 10.5px;
-      color: var(--silver);
+      color: var(--titanium);
       margin-top: 2px;
     }
 
@@ -318,8 +459,8 @@
 
     .visc-chip {
       background: var(--card-alt);
-      border: 1px solid #334155;
-      color: var(--silver);
+      border: 1px solid var(--titanium-border);
+      color: var(--silver-mid);
       border-radius: 8px;
       padding: 7px 0;
       font-size: 11px;
@@ -328,9 +469,9 @@
     }
 
     .visc-chip.selected {
-      background: var(--orange);
-      color: var(--bg-dark);
-      border-color: var(--orange);
+      background: linear-gradient(135deg, #E2E8F0, #94A3B8);
+      color: #0B0E12;
+      border-color: #FFFFFF;
       font-weight: 900;
     }
 
@@ -341,7 +482,7 @@
       background: var(--card-alt);
       padding: 10px 12px;
       border-radius: 12px;
-      border: 1px solid #334155;
+      border: 1px solid var(--titanium-border);
     }
 
     .qty-controls {
@@ -354,9 +495,9 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      border: 1px solid var(--orange);
+      border: 1px solid var(--silver-mid);
       background: var(--bg-dark);
-      color: var(--orange);
+      color: var(--silver-light);
       font-size: 18px;
       font-weight: 900;
       cursor: pointer;
@@ -370,8 +511,8 @@
     }
 
     .summary-box {
-      background: rgba(15, 18, 22, 0.7);
-      border: 1px solid #293548;
+      background: rgba(11, 14, 18, 0.75);
+      border: 1px solid var(--titanium-border);
       border-radius: 12px;
       padding: 12px;
       margin-top: 10px;
@@ -384,7 +525,7 @@
     .sum-line {
       display: flex;
       justify-content: space-between;
-      color: var(--silver);
+      color: var(--silver-mid);
     }
 
     .sum-line.bonus {
@@ -393,10 +534,10 @@
     }
 
     .sum-line.total {
-      border-top: 1px solid #293548;
+      border-top: 1px solid var(--titanium-border);
       padding-top: 6px;
       margin-top: 2px;
-      color: var(--white);
+      color: var(--silver-light);
       font-weight: 900;
       font-size: 14px;
     }
@@ -404,8 +545,8 @@
     .order-confirm {
       display: none;
       margin-top: 10px;
-      background: rgba(46, 196, 182, 0.16);
-      border: 1.5px solid var(--green);
+      background: rgba(46, 196, 182, 0.14);
+      border: 1px solid var(--green);
       border-radius: 10px;
       padding: 11px;
       font-size: 12px;
@@ -414,10 +555,10 @@
       text-align: center;
     }
 
-    /* Loyalty Card */
+    /* Loyalty Card - Sleek Metallic Silver with Controlled Orange CTA */
     .loyalty-card {
-      background: linear-gradient(160deg, var(--card-bg), #231911);
-      border: 1.5px solid var(--orange);
+      background: linear-gradient(160deg, #171D26, #11151C);
+      border: 1.5px solid #475569;
       border-radius: 16px;
       padding: 16px;
     }
@@ -430,9 +571,9 @@
     }
 
     .count-big {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
-      color: var(--gold);
+      color: var(--silver-light);
     }
 
     .count-goal {
@@ -452,7 +593,7 @@
       height: 34px;
       border-radius: 8px;
       background: var(--card-alt);
-      border: 1px solid #334155;
+      border: 1px solid var(--titanium-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -462,15 +603,15 @@
     }
 
     .can-slot.filled {
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: var(--bg-dark);
-      border-color: var(--gold);
+      background: linear-gradient(135deg, #E2E8F0, #94A3B8);
+      color: #0B0E12;
+      border-color: #FFFFFF;
     }
 
     .progress-track {
       width: 100%;
-      height: 9px;
-      background: #0F1216;
+      height: 8px;
+      background: #0B0E12;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 10px;
@@ -479,41 +620,42 @@
     .progress-fill {
       height: 100%;
       width: 80%;
-      background: linear-gradient(90deg, var(--orange), var(--gold));
+      background: linear-gradient(90deg, #94A3B8, var(--accent-orange));
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
     .reward-banner {
-      background: rgba(245, 124, 0, 0.14);
-      border: 1px dashed var(--orange);
+      background: rgba(148, 163, 184, 0.10);
+      border: 1px dashed #64748B;
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 12px;
-      color: var(--white);
+      color: var(--silver-light);
       text-align: center;
       font-weight: 600;
     }
 
     .reward-banner.unlocked {
-      background: rgba(46, 196, 182, 0.18);
-      border: 1.5px solid var(--green);
+      background: rgba(46, 196, 182, 0.16);
+      border: 1px solid var(--green);
       color: var(--green);
       font-weight: 800;
     }
 
+    /* Controlled Orange Primary Action Button */
     .btn-primary {
       width: 100%;
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: var(--bg-dark);
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber));
+      color: #0B0E12;
       border: none;
       border-radius: 12px;
       padding: 13px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       cursor: pointer;
       margin-top: 12px;
-      box-shadow: 0 6px 18px rgba(245, 124, 0, 0.3);
+      box-shadow: 0 4px 14px rgba(232, 111, 0, 0.25);
     }
 
     .btn-row {
@@ -524,8 +666,8 @@
 
     .btn-secondary {
       background: var(--card-bg);
-      color: var(--white);
-      border: 1px solid #334155;
+      color: var(--silver-light);
+      border: 1px solid var(--titanium-border);
       border-radius: 12px;
       padding: 11px 10px;
       font-size: 12px;
@@ -537,7 +679,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -550,7 +692,7 @@
 
     .modal-box {
       background: var(--card-bg);
-      border: 1.5px solid var(--orange);
+      border: 1.5px solid var(--silver-mid);
       border-radius: 16px;
       padding: 18px;
       max-width: 390px;
@@ -560,7 +702,7 @@
     .modal-title {
       font-size: 16px;
       font-weight: 800;
-      color: var(--gold);
+      color: var(--silver-light);
       margin-bottom: 10px;
     }
 
@@ -570,7 +712,7 @@
       flex-direction: column;
       gap: 8px;
       font-size: 12.5px;
-      color: var(--silver);
+      color: var(--silver-mid);
       margin-bottom: 14px;
     }
 
@@ -578,6 +720,7 @@
       background: var(--card-alt);
       padding: 8px 10px;
       border-radius: 8px;
+      border-left: 2px solid var(--silver-mid);
     }
 
     .footer-note {
@@ -596,7 +739,7 @@
         <div class="logo-shield">T</div>
         <div>
           <div class="brand-title">TITAN<span>-APP</span></div>
-          <div class="brand-sub">Smart Lubrication Ecosystem</div>
+          <div class="brand-sub">Titanium-Shield™ Ecosystem</div>
         </div>
       </div>
       <div class="mode-toggle">
@@ -626,20 +769,90 @@
     </div>
 
     <!-- 1. DRIVER VIEW -->
-    <div class="card" id="driverCard">
-      <div class="card-header">
-        <span class="card-tag">Smart Maintenance Tracker</span>
-        <span class="card-pill">Plate: 34 TLT 2026</span>
-      </div>
-      <div class="km-main">8,450 km <span>remaining</span></div>
-      <div class="km-grid">
-        <div class="mini-stat">
-          <div class="mini-label">Next Service Due</div>
-          <div class="mini-val">195 Days Left</div>
+    <div id="driverSection" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- Maintenance Tracker -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-tag">Smart Maintenance Tracker</span>
+          <span class="card-pill">34 TLT 2026</span>
         </div>
-        <div class="mini-stat">
-          <div class="mini-label">Drain Interval</div>
-          <div class="mini-val">15,000 km Protected</div>
+        <div class="km-main">8,450 km <span>remaining</span></div>
+        <div class="km-grid">
+          <div class="mini-stat">
+            <div class="mini-label">Next Service Due</div>
+            <div class="mini-val">195 Days Left</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Drain Interval</div>
+            <div class="mini-val">15,000 km Protected</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW FEATURE 1: AI Oil Finder -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-tag">OEM Vehicle Oil Finder</span>
+          <span class="card-pill">100% Spec Match</span>
+        </div>
+        <select class="vehicle-select" id="carSelector" onchange="updateOilFinder()">
+          <option value="vw">VW Golf / Passat 1.5 TSI (2020–2026)</option>
+          <option value="renault">Renault Megane / Clio 1.5 Blue dCi</option>
+          <option value="fiat">Fiat Egea 1.3 / 1.6 MultiJet II</option>
+          <option value="bmw">BMW 320i / 520i (B48 Turbo)</option>
+        </select>
+        <div class="finder-result">
+          <div>
+            <div class="finder-oil" id="finderOilName">Titanium-Shield™ 5W-30</div>
+            <div class="finder-meta" id="finderOilMeta">Approval: VW 504.00/507.00 • Capacity: 4.3L</div>
+          </div>
+          <button class="btn-mini-silver" onclick="quickOrderRecommended()">Order Oil →</button>
+        </div>
+      </div>
+
+      <!-- NEW FEATURE 2: Digital Service Passport -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-tag">Digital Service Passport</span>
+          <span class="card-pill" style="color:var(--green);">Resale Verified</span>
+        </div>
+        <div class="passport-list">
+          <div class="passport-item">
+            <div>
+              <div class="pass-title">112,400 km • Titanium-Shield™ 5W-30</div>
+              <div class="pass-sub">Usta Mehmet Oto (Maslak) • 18 Oct 2026</div>
+            </div>
+            <span class="pass-badge">✓ QR Sealed</span>
+          </div>
+          <div class="passport-item">
+            <div>
+              <div class="pass-title">97,850 km • Titanium-Shield™ 5W-30</div>
+              <div class="pass-sub">Yıldız Bosch Car Service • 04 Apr 2026</div>
+            </div>
+            <span class="pass-badge">✓ QR Sealed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW FEATURE 3: Nearest TITAN Hubs -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-tag">Nearest TITAN Partner Hubs</span>
+          <span class="card-pill">Redeem 10+2 Here</span>
+        </div>
+        <div class="hub-item">
+          <div>
+            <div class="hub-name">Usta Mehmet Oto Servis</div>
+            <div class="hub-dist">Maslak Atatürk Oto Sanayi • 1.2 km</div>
+          </div>
+          <button class="btn-book" onclick="toggleBook(this)">Book Slot</button>
+        </div>
+        <div class="hub-item">
+          <div>
+            <div class="hub-name">Kardeşler Performans & Yağ</div>
+            <div class="hub-dist">Bostancı Oto Sanayi • 3.8 km</div>
+          </div>
+          <button class="btn-book" onclick="toggleBook(this)">Book Slot</button>
         </div>
       </div>
     </div>
@@ -720,7 +933,7 @@
           <span id="freeCansTxt">+2 FREE CANS (₺2,500 Value)</span>
         </div>
         <div class="sum-line total">
-          <span>Total Delivered: <span id="totalDeliveredTxt" style="color:var(--gold);">12 Cans</span></span>
+          <span>Total Delivered: <span id="totalDeliveredTxt" style="color:var(--silver-light);">12 Cans</span></span>
           <span id="finalTotalTxt">₺12,500</span>
         </div>
       </div>
@@ -736,7 +949,7 @@
     <div class="loyalty-card">
       <div class="card-header">
         <span class="card-tag">10 + 2 Free Loyalty Wallet</span>
-        <span class="card-pill" style="color: var(--gold);">Every 5th Change Free</span>
+        <span class="card-pill">Every 5th Change Free</span>
       </div>
       <div class="loyalty-count">
         <div class="count-big" id="scanCounterText">8 / 10 Cans Scanned</div>
@@ -765,7 +978,7 @@
     </div>
 
     <div class="footer-note">
-      TITANLUB Digital Ecosystem • Live Investor Demo v1.1
+      TITANLUB Digital Ecosystem • Titanium-Silver Edition v2.0
     </div>
   </div>
 
@@ -784,6 +997,42 @@
     let unitPrice = 1250;
     let selectedVisc = "5W-30";
     let orderQty = 10;
+
+    const carData = {
+      vw: { line: "Titanium-Shield™", price: 1250, visc: "5W-30", meta: "Approval: VW 504.00/507.00 • Capacity: 4.3L" },
+      renault: { line: "Titanium Liq™", price: 1190, visc: "5W-30", meta: "Approval: Renault RN0720 • Capacity: 4.8L" },
+      fiat: { line: "Titanium Liq™", price: 1190, visc: "0W-30", meta: "Approval: FIAT 9.55535-DS1 • Capacity: 3.9L" },
+      bmw: { line: "Titanium-Shield™", price: 1250, visc: "0W-20", meta: "Approval: BMW Longlife-17 FE+ • Capacity: 5.2L" }
+    };
+
+    function updateOilFinder() {
+      const val = document.getElementById("carSelector").value;
+      const item = carData[val];
+      document.getElementById("finderOilName").textContent = `${item.line} ${item.visc}`;
+      document.getElementById("finderOilMeta").textContent = item.meta;
+    }
+
+    function quickOrderRecommended() {
+      const val = document.getElementById("carSelector").value;
+      const item = carData[val];
+      selectLine(item.line, item.price);
+      selectedVisc = item.visc;
+      document.querySelectorAll(".visc-chip").forEach(c => {
+        c.classList.toggle("selected", c.textContent === item.visc);
+      });
+      updateOrderSummary();
+      setMode("order");
+    }
+
+    function toggleBook(btn) {
+      if (btn.classList.contains("booked")) {
+        btn.classList.remove("booked");
+        btn.textContent = "Book Slot";
+      } else {
+        btn.classList.add("booked");
+        btn.textContent = "✓ Reserved";
+      }
+    }
 
     function renderLoyalty() {
       const grid = document.getElementById("canGrid");
@@ -832,7 +1081,7 @@
       document.getElementById("btnMechanic").classList.toggle("active", mode === "mechanic");
       document.getElementById("btnOrder").classList.toggle("active", mode === "order");
 
-      document.getElementById("driverCard").style.display = mode === "driver" ? "block" : "none";
+      document.getElementById("driverSection").style.display = mode === "driver" ? "flex" : "none";
       document.getElementById("mechanicCard").style.display = mode === "mechanic" ? "block" : "none";
       document.getElementById("orderCard").style.display = mode === "order" ? "block" : "none";
       document.getElementById("verifiedSection").style.display = mode === "order" ? "none" : "block";
